@@ -1,0 +1,6 @@
+{
+  "name": "BharatInsure",
+  "description": "Digital insurance platform for exploring, comparing, and estimating health, life, motor, and travel insurance plans.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
