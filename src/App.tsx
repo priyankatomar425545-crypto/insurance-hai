@@ -5,19 +5,12 @@ import {
   ChevronDown, ChevronUp, Star, Phone, Mail,
   MapPin, Facebook, Twitter, Instagram, Linkedin
 } from 'lucide-react';
-
-// --- Reusable Ad Components ---
-const HorizontalAd = ({ className = "" }: { className?: string }) => (
-  <div className={`w-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-400 text-sm font-medium min-h-[90px] rounded-lg my-4 ${className}`}>
-    Advertisement
-  </div>
-);
-
-const SidebarAd = () => (
-  <div className="w-full h-full min-h-[400px] bg-slate-100 border border-slate-200 flex flex-col items-center justify-center text-slate-400 text-sm font-medium rounded-xl p-4">
-    Advertisement
-  </div>
-);
+import {
+  AD_UNITS,
+  DirectLinkOffer,
+  IframeBannerAd,
+  NativeBannerAd,
+} from './components/Ads';
 
 // --- Main App Component ---
 export default function App() {
@@ -34,9 +27,15 @@ export default function App() {
   return (
     <div className="min-h-screen bg-slate-50 font-sans text-slate-800">
 
-      {/* Top Advertisement */}
-      <div className="max-w-7xl mx-auto px-4 pt-2">
-        <HorizontalAd />
+      {/* Top Advertisement: Ad #10 (728x90 Leaderboard) */}
+      <div className="max-w-7xl mx-auto px-4 py-3">
+        <IframeBannerAd
+          adKey={AD_UNITS.banner728x90.key}
+          src={AD_UNITS.banner728x90.src}
+          width={AD_UNITS.banner728x90.width}
+          height={AD_UNITS.banner728x90.height}
+          slotId="top-leaderboard"
+        />
       </div>
 
       {/* Navigation */}
@@ -184,9 +183,9 @@ export default function App() {
         </div>
       </section>
 
-      {/* Middle Advertisement */}
+      {/* Middle Advertisement: Ad #2 (Native Banner) */}
       <div className="max-w-7xl mx-auto px-4 py-8">
-        <HorizontalAd className="min-h-[120px]" />
+        <NativeBannerAd />
       </div>
 
       {/* Insurance Categories */}
@@ -317,6 +316,20 @@ export default function App() {
               <p className="text-sm text-slate-500">Find customizable plans according to your exact needs.</p>
             </div>
           </div>
+
+          {/* Ad #6 (468x60 Banner) & Ad #4 (Direct Link Sponsored Offer) */}
+          <div className="mt-12 pt-8 border-t border-slate-100 flex flex-col items-center gap-6">
+            <IframeBannerAd
+              adKey={AD_UNITS.banner468x60.key}
+              src={AD_UNITS.banner468x60.src}
+              width={AD_UNITS.banner468x60.width}
+              height={AD_UNITS.banner468x60.height}
+              slotId="mid-468x60"
+            />
+            <div className="w-full max-w-3xl">
+              <DirectLinkOffer />
+            </div>
+          </div>
         </div>
       </section>
 
@@ -416,9 +429,16 @@ export default function App() {
               </div>
             </div>
 
-            {/* Sidebar Ad (30%) */}
-            <div className="w-full lg:w-[30%] hidden lg:block pt-16">
-              <SidebarAd />
+            {/* Sidebar Ad (30%): Ad #5 (300x250) + Ad #4 (Direct Link Compact) */}
+            <div className="w-full lg:w-[30%] pt-4 lg:pt-16 flex flex-col items-center gap-6">
+              <IframeBannerAd
+                adKey={AD_UNITS.banner300x250.key}
+                src={AD_UNITS.banner300x250.src}
+                width={AD_UNITS.banner300x250.width}
+                height={AD_UNITS.banner300x250.height}
+                slotId="sidebar-300x250"
+              />
+              <DirectLinkOffer compact />
             </div>
 
           </div>
@@ -427,6 +447,19 @@ export default function App() {
 
       {/* Insurance Calculator */}
       <CalculatorSection />
+
+      {/* Ad #8b (320x50 Banner) */}
+      <div className="bg-white pt-8 pb-2 px-4">
+        <div className="max-w-7xl mx-auto">
+          <IframeBannerAd
+            adKey={AD_UNITS.banner320x50.key}
+            src={AD_UNITS.banner320x50.src}
+            width={AD_UNITS.banner320x50.width}
+            height={AD_UNITS.banner320x50.height}
+            slotId="mid-320x50-a"
+          />
+        </div>
+      </div>
 
       {/* How it Works */}
       <section className="py-20 bg-white">
@@ -490,9 +523,15 @@ export default function App() {
         </div>
       </section>
 
-      {/* Bottom Advertisement */}
+      {/* Bottom Advertisement: Ad #9 (320x50 Banner) */}
       <div className="max-w-7xl mx-auto px-4 py-8">
-        <HorizontalAd className="min-h-[120px]" />
+        <IframeBannerAd
+          adKey={AD_UNITS.banner320x50.key}
+          src={AD_UNITS.banner320x50.src}
+          width={AD_UNITS.banner320x50.width}
+          height={AD_UNITS.banner320x50.height}
+          slotId="bottom-320x50-b"
+        />
       </div>
 
       {/* FAQ Section */}
@@ -797,16 +836,43 @@ const FAQSection = () => {
 
   return (
     <section className="py-20 bg-white">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-slate-900 mb-4">Frequently Asked Questions</h2>
-          <p className="text-slate-600">Everything you need to know about our platform and services.</p>
-        </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col xl:flex-row items-start justify-center gap-8">
+          {/* Left Skyscraper Rail: Ad #8a (160x600) */}
+          <aside className="w-full xl:w-auto flex justify-center shrink-0 xl:sticky xl:top-24">
+            <IframeBannerAd
+              adKey={AD_UNITS.banner160x600.key}
+              src={AD_UNITS.banner160x600.src}
+              width={AD_UNITS.banner160x600.width}
+              height={AD_UNITS.banner160x600.height}
+              slotId="faq-left-160x600"
+            />
+          </aside>
 
-        <div className="space-y-4">
-          {faqs.map((faq, index) => (
-            <FAQItem key={index} question={faq.q} answer={faq.a} />
-          ))}
+          {/* Main FAQ Column */}
+          <div className="w-full max-w-3xl mx-auto">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl font-bold text-slate-900 mb-4">Frequently Asked Questions</h2>
+              <p className="text-slate-600">Everything you need to know about our platform and services.</p>
+            </div>
+
+            <div className="space-y-4">
+              {faqs.map((faq, index) => (
+                <FAQItem key={index} question={faq.q} answer={faq.a} />
+              ))}
+            </div>
+          </div>
+
+          {/* Right Skyscraper Rail: Ad #7 (160x300) */}
+          <aside className="w-full xl:w-auto flex justify-center shrink-0 xl:sticky xl:top-24">
+            <IframeBannerAd
+              adKey={AD_UNITS.banner160x300.key}
+              src={AD_UNITS.banner160x300.src}
+              width={AD_UNITS.banner160x300.width}
+              height={AD_UNITS.banner160x300.height}
+              slotId="faq-right-160x300"
+            />
+          </aside>
         </div>
       </div>
     </section>
